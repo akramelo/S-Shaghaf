@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S'Shaghaf - Luxury Moroccan Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --primary-color: #8b5a2b;
+            --secondary-color: #d4b78f;
+            --accent-color: #c19a6b;
+            --dark-color: #2c1810;
+            --light-color: #f8f5f0;
+            --text-color: #333;
+            --text-light: #777;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        /* Header Styles - Match contact.html exactly */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: auto 1fr auto; /* logo | centered nav | actions */
+            align-items: center;
+            padding: 18px 40px; /* whitespace for elegance */
+            background-color: rgba(255, 255, 255, 0.96); /* minimalist, soft */
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid #eee; /* subtle separation */
+            box-shadow: none;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo img { display: block; }
+
+        .main-nav { justify-self: center; }
+        .main-nav ul {
+            display: flex;
+            gap: 28px; /* clear spacing */
+            justify-content: center;
+        }
+
+        .main-nav ul li {
+            margin-left: 30px;
+        }
+
+        .main-nav ul li a {
+            color: var(--dark-color);
+            font-weight: 500; /* Medium weight like design */
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .main-nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.25); /* subtle neutral underline */
+            transition: var(--transition);
+        }
+
+        .main-nav ul li a:hover:after,
+        .main-nav ul li a.active:after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-left: 24px;
+        }
+
+        .language-switcher {
+            margin-right: 20px;
+            font-size: 14px;
+            font-weight: 500; /* Medium weight like design */
+            color: var(--dark-color);
+        }
+
+        .language-switcher span {
+            cursor: pointer;
+            padding: 0 5px;
+            transition: color 0.3s ease;
+        }
+
+        .language-switcher span.active {
+            color: var(--primary-color);
+            font-weight: 500; /* Medium weight like design */
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--dark-color);
+            margin-left: 10px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--dark-color);
+        }
+
+        /* Header Responsive - Match contact.html */
+        @media (max-width: 768px) {
+            .main-nav { display: none; }
+            .mobile-menu-toggle { display: block; }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(135deg, #f8f5f0 0%, #e8e2d5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 90, 43, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(212, 183, 143, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 40px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 400;
+            color: #2c1810;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5a2b, #d4b78f);
+            margin: 20px 0;
+            border-radius: 2px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: #2c1810;
+            color: white;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 2px solid #2c1810;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2c1810;
+            border: 2px solid #2c1810;
+        }
+
+        .btn:hover {
+            background: #8b5a2b;
+            border-color: #8b5a2b;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 90, 43, 0.2);
+        }
+
+        .btn-outline:hover {
+            background: #2c1810;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(44, 24, 16, 0.2);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        /* (no New Arrivals/About split in old homepage) */
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: auto;
+                padding-top: 100px;
+                padding-bottom: 60px;
+            }
+            
+            .hero-content {
+                padding: 60px 20px;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-title::after {
+                margin: 20px auto;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+                margin: 0 auto 2.5rem auto;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        /* Footer Styles */
+        .main-footer {
+            background: #f8f5f0;
+            color: #333333;
+            margin-top: 80px;
+            border-top: 1px solid #e8e2d5;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-main {
+            padding: 60px 0 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Brand Section */
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-brand h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #8b5a2b;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .footer-tagline {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: #666666;
+            font-style: italic;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .footer-description {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: #666666;
+            line-height: 1.6;
+            margin: 0;
+            max-width: 280px;
+        }
+
+        /* Links Sections */
+        .footer-column h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: #333333;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 20px 0;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #666666;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #8b5a2b;
+        }
+
+        /* Contact Section */
+        .footer-contact ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-contact ul li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact ul li i {
+            color: #8b5a2b;
+            width: 16px;
+            font-size: 0.85rem;
+        }
+
+        .footer-contact ul li span {
+            color: #666666;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        /* Social Icons */
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: #8b5a2b;
+        }
+
+        .footer-social i {
+            font-size: 1.1rem;
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            background: #f8f5f0;
+            border-top: 1px solid #e8e2d5;
+            padding: 25px 0;
+        }
+
+        .footer-bottom-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            color: #666666;
+            margin: 0;
+        }
+
+        .footer-payment {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-payment-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-payment-icons i,
+        .payment-icon,
+        .yappy-logo {
+            font-size: 1.2rem;
+            color: #666666;
+            transition: color 0.3s ease;
+            height: 20px;
+            width: auto;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+        }
+
+        .payment-icon {
+            filter: grayscale(100%) brightness(0.7);
+        }
+
+        .footer-payment-icons i:hover,
+        .payment-icon:hover,
+        .yappy-logo:hover {
+            color: #8b5a2b;
+            opacity: 1;
+        }
+
+        /* Footer Responsive */
+        @media (max-width: 1024px) {
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+            
+            .footer-brand {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-brand {
+                grid-column: span 1;
+            }
+            
+            .footer-bottom-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <a href="index.html" class="logo"><img class="logo" src="images/ac061570-6e72-4284-833f-1916a06e0c50-removebg-preview.png" alt="S'Shaghaf logo"></a>            
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="our-story.html">Our Story</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-actions">
+            <div class="language-switcher" aria-label="Language selector">
+                <span class="active" data-lang="en">EN</span> /
+                <span data-lang="es">ES</span>
+            </div>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">0</span>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+        
+        
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">S'Shaghaf</h1>
+            <p class="hero-subtitle">Timeless craftsmanship and sophisticated style. Discover exquisite caftans that embody grace and modern tradition.</p>
+            <div class="hero-buttons">
+                <a href="shop.html" class="btn">Shop Now</a>
+                <a href="collection.html" class="btn btn-outline">View Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="new-arrivals">
+        <h2 class="section-title">NEW ARRIVALS</h2>
+        <div class="arrivals-grid">
+            <div class="arrival tall"><img src="images/product-1.jpg" alt="Caftan 1" loading="lazy"></div>
+            <div class="arrival square"><img src="images/product-2.jpg" alt="Caftan 2" loading="lazy"></div>
+            <div class="arrival square"><img src="images/product-3.jpg" alt="Caftan 3" loading="lazy"></div>
+        </div>
+    </section>
+
+    <section class="about-split">
+        <div class="about-wrap">
+            <div class="about-text">
+                <h3>About Us</h3>
+                <p>Our brand is dedicated to timeless craftsmanship and sophisticated style. We create exquisite caftans that embody grace and tradition.</p>
+            </div>
+            <div class="about-image"></div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed -->
+    <section class="instagram-feed">
+        <h2>Follow Us @sshaghaf</h2>
+        <div class="instagram-grid">
+            <div class="instagram-item">
+                <img src="images/instagram-1.jpg" alt="Instagram post">
+                <div class="instagram-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            <div class="instagram-item">
+                <img src="images/instagram-2.jpg" alt="Instagram post">
+                <div class="instagram-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            <div class="instagram-item">
+                <img src="images/instagram-3.jpg" alt="Instagram post">
+                <div class="instagram-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            <div class="instagram-item">
+                <img src="images/instagram-4.jpg" alt="Instagram post">
+                <div class="instagram-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <!-- Brand Section (Left Column) -->
+                <div class="footer-brand">
+                    <h2>S'Shaghaf</h2>
+                    <p class="footer-tagline">Endless passion with a Moroccan soul.</p>
+                    <p class="footer-description">Our brand is dedicated to timeless craftsmanship and sophisticated style. We create exquisite caftans that embody grace and tradition.</p>
+                </div>
+                
+                <!-- Explore Section (Middle-Left Column) -->
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="our-story.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support Section (Middle-Right Column) -->
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="faq.html">FAQs</a></li>
+                        <li><a href="shipping.html">Shipping Policy</a></li>
+                        <li><a href="refund.html">Return Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Us Section (Right Column) -->
+                <div class="footer-column footer-contact">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>support@sshaghaf.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (234) 567-890</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Social Icons -->
+                    <div class="footer-social">
+                        <a href="https://instagram.com/sshaghaf.official" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p class="footer-copyright">&copy; 2025 S'Shaghaf. All Rights Reserved.</p>
+                <div class="footer-payment">
+                    <div class="footer-payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <img src="images/yappy-seeklogo.png" alt="YappY" class="payment-icon">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.language-switcher span').forEach(span => {
+            span.addEventListener('click', function() {
+                const lang = this.dataset.lang;
+                document.querySelectorAll('.language-switcher span').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                // Store language preference
+                try { localStorage.setItem('lang', lang); } catch(e) {}
+            });
+        });
+    </script>
+</body>
+</html>
